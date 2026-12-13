@@ -1,0 +1,17 @@
+name: Infrastructure checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: make check && make prepare && make init && make up && make smoke
+      - if: failure()
+        run: docker compose ps && docker compose logs --tail=100 odoo tls
+      - if: always()
+        run: docker compose down -v
