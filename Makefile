@@ -13,7 +13,7 @@ init:
 up:
 	$(COMPOSE) up -d
 smoke:
-	@set -e; response=$(curl --noproxy '*' --ipv4 --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 --max-time 10 --cacert .artifacts/tls/localhost.pem https://localhost:8443/web/version); printf '%s\n' "$response" | python3 -c 'import json,sys; v=json.load(sys.stdin)["version"]; assert v.startswith("20."), v; print("Odoo 20 HTTPS OK")'
+	@set -e; response=$$(curl --noproxy '*' --ipv4 --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 --max-time 10 --cacert .artifacts/tls/localhost.pem https://localhost:8443/web/version); printf '%s\n' "$$response" | python3 -c 'import json,sys; v=json.load(sys.stdin)["version"]; assert v.startswith("20."), v; print("Odoo 20 HTTPS OK")'
 	@test "$$(curl --noproxy '*' --ipv4 --silent --output /dev/null --write-out '%{http_code}' --cacert .artifacts/tls/localhost.pem https://localhost:8443/web/database/manager)" = 404
 down:
 	$(COMPOSE) down
