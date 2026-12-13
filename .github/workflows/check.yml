@@ -11,5 +11,7 @@ jobs:
         with:
           persist-credentials: false
       - run: make check && make prepare && make init && make up && make smoke
+      - if: failure()
+        run: docker compose ps && docker compose logs --tail=100 odoo tls
       - if: always()
         run: docker compose down -v

@@ -35,10 +35,11 @@ services:
     volumes:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
       - ./.artifacts/tls:/etc/nginx/tls:ro
-    networks: [local]
+    networks: [local, frontend]
 networks:
   local:
     internal: true
+  frontend: {}
 volumes:
   db:
   odoo:
